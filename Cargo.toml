@@ -1,0 +1,23 @@
+[package]
+name = "hislip-instruments"
+version = "0.1.0"
+edition = "2021"
+description = "Rust SDK for building virtual test instruments that speak HiSLIP (IVI-6.1)"
+license = "Apache-2.0"
+
+[features]
+default = []
+mdns = ["dep:mdns-sd"]
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+tracing = "0.1"
+
+[dependencies.mdns-sd]
+version = "0.11"
+optional = true
+
+[dev-dependencies]
+tokio = { version = "1", features = ["full"] }
+tokio-test = "0.4"
+tracing-subscriber = "0.3"
